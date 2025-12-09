@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # پایگاه داده
+  postgres:
+    image: postgres:15-alpine
+    container_name: contract_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: radmin9335
+      POSTGRES_DB: contract_system
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # بک‌اند FastAPI
+  backend:
+    build: ./backend
+    container_name: contract_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://admin:radmin9335@postgres:5432/contract_system
+      SECRET_KEY: your-super-secret-key-here-change-in-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # فرانت‌اند React
+  frontend:
+    build: ./frontend
+    container_name: contract_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:8000/api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    stdin_open: true
+    tty: true
+
+volumes:
+  postgres_data:

@@ -1,0 +1,219 @@
+.chart-container {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+  box-shadow: 0 8px 32px rgba(0, 136, 204, 0.1);
+  border-color: #0088CC;
+}
+
+/* هدر نمودار */
+.chart-header {
+  margin-bottom: 1.5rem;
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1A237E;
+  margin: 0 0 0.25rem 0;
+  background: linear-gradient(135deg, #1A237E 0%, #0088CC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chart-subtitle {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* wrapper نمودار */
+.chart-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F8F9FA;
+}
+
+/* canvas */
+.chart-canvas {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  transition: opacity 0.3s ease;
+}
+
+.chart-canvas:hover {
+  opacity: 0.95;
+}
+
+/* overlay و legend */
+.chart-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  pointer-events: none;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* لودینگ */
+.chart-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+  border-radius: 12px;
+}
+
+.chart-loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #E9ECEF;
+  border-top-color: #0088CC;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.chart-loading p {
+  color: #6B7280;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* ابزارک‌های نمودار */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(26, 35, 126, 0.95);
+  backdrop-filter: blur(12px);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -100%);
+  min-width: 120px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.chart-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgba(26, 35, 126, 0.95) transparent transparent transparent;
+}
+
+.chart-tooltip.show {
+  opacity: 1;
+}
+
+.tooltip-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #BAE6FD;
+}
+
+.tooltip-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* کنترل‌های نمودار */
+.chart-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #F1F5F9;
+}
+
+.chart-btn {
+  padding: 0.5rem 1rem;
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chart-btn:hover {
+  background: #E9ECEF;
+}
+
+.chart-btn.active {
+  background: #0088CC;
+  color: white;
+  border-color: #0088CC;
+}
+
+/* انیمیشن */
+@keyframes fadeInChart {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-container {
+  animation: fadeInChart 0.5s ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "contract-management-backend",
+  "version": "1.0.0",
+  "description": "سیستم مدیریت قراردادها - بک‌اند Node.js + PostgreSQL",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "migrate": "node src/database/migrate.js",
+    "migrate:reset": "node src/database/migrate.js --reset",
+    "test": "jest",
+    "lint": "eslint src/"
+  },
+  "keywords": [
+    "contract",
+    "management",
+    "backend",
+    "nodejs",
+    "express",
+    "postgresql",
+    "sequelize"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "joi": "^17.9.2",
+    "moment": "^2.29.4",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.32.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

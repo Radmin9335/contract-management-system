@@ -1,0 +1,174 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.input-full {
+  width: 100%;
+}
+
+/* لیبل */
+.input-label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.required-star {
+  color: #FF4E33;
+}
+
+/* کانتینر اینپوت */
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  transition: all 0.2s ease;
+}
+
+.input-container:hover {
+  border-color: #9CA3AF;
+}
+
+.input-focused .input-container {
+  border-color: #0088CC;
+  box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+}
+
+.input-error .input-container {
+  border-color: #FF4E33;
+  box-shadow: 0 0 0 3px rgba(255, 78, 51, 0.1);
+}
+
+.input-success .input-container {
+  border-color: #4CAF50;
+}
+
+.input-disabled .input-container {
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+  cursor: not-allowed;
+}
+
+/* فیلد اینپوت */
+.input-field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Vazir', sans-serif;
+  font-size: 1rem;
+  color: #111827;
+  padding: 0.75rem 1rem;
+  width: 100%;
+}
+
+.input-field::placeholder {
+  color: #9CA3AF;
+}
+
+.input-disabled .input-field {
+  color: #6B7280;
+  cursor: not-allowed;
+}
+
+/* آیکون‌ها */
+.input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  font-size: 1.25rem;
+  padding: 0 0.75rem;
+}
+
+.input-icon.start {
+  border-left: 1px solid #E5E7EB;
+}
+
+.input-icon.end {
+  border-right: 1px solid #E5E7EB;
+}
+
+.input-focused .input-icon {
+  color: #0088CC;
+}
+
+/* پیام‌ها */
+.input-message {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.input-message.error {
+  color: #FF4E33;
+}
+
+.input-message.helper {
+  color: #6B7280;
+}
+
+/* سایزها */
+.input-sm .input-field {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.input-lg .input-field {
+  padding: 1rem 1.25rem;
+  font-size: 1.125rem;
+}
+
+/* تکست‌اریا */
+.textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* سلکت */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  padding-left: 3rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  font-family: 'Vazir', sans-serif;
+  font-size: 1rem;
+  color: #111827;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-field:hover {
+  border-color: #9CA3AF;
+}
+
+.select-field:focus {
+  border-color: #0088CC;
+  box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+}
+
+.select-arrow {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6B7280;
+  pointer-events: none;
+}

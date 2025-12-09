@@ -1,0 +1,222 @@
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* واریانت‌ها */
+.card-default {
+  background: white;
+}
+
+.card-primary {
+  background: linear-gradient(135deg, #E6F7FF 0%, #FFFFFF 100%);
+  border-color: #BAE6FD;
+}
+
+.card-secondary {
+  background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+  border-color: #E9ECEF;
+}
+
+/* هدر کارت */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-bottom: 1px solid #F1F5F9;
+  background: #F8F9FA;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1A237E;
+  margin: 0 0 0.25rem 0;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin: 0;
+}
+
+.card-header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* بدنه کارت */
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-body-padded {
+  padding: 1.5rem;
+}
+
+/* فوتر کارت */
+.card-footer {
+  padding: 1.5rem;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #F8F9FA;
+}
+
+/* کارت آمار */
+.card-stat {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.stat-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-primary .stat-icon {
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE6FD 100%);
+  color: #0088CC;
+}
+
+.stat-success .stat-icon {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  color: #4CAF50;
+}
+
+.stat-warning .stat-icon {
+  background: linear-gradient(135deg, #FFF3CD 0%, #FFEEBA 100%);
+  color: #FFC107;
+}
+
+.stat-danger .stat-icon {
+  background: linear-gradient(135deg, #F8D7DA 0%, #F5C6CB 100%);
+  color: #FF4E33;
+}
+
+.stat-details {
+  flex: 1;
+  text-align: right;
+}
+
+.stat-title {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1A237E;
+  margin-bottom: 0.25rem;
+}
+
+.stat-change {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat-change.positive {
+  color: #4CAF50;
+}
+
+.stat-change.negative {
+  color: #FF4E33;
+}
+
+/* کارت مقاله */
+.card-article {
+  overflow: hidden;
+}
+
+.article-image {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card-article:hover .article-image img {
+  transform: scale(1.05);
+}
+
+.article-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1A237E;
+}
+
+.article-excerpt {
+  color: #6B7280;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #9CA3AF;
+  font-size: 0.875rem;
+}
+
+/* افکت‌ها */
+.card-hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 136, 204, 0.15);
+  border-color: #0088CC;
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+.card-clickable:active {
+  transform: translateY(-2px);
+}
+
+/* انیمیشن */
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: cardAppear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

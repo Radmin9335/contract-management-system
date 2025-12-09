@@ -1,0 +1,41 @@
+/* src/pages/ContractDetail.css */
+.contract-detail-page {
+  padding: 20px;
+}
+
+/* src/pages/ContractForm.css */
+.contract-form-page {
+  padding: 20px;
+}
+
+.contract-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.contract-form .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .contract-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

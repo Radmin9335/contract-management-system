@@ -1,0 +1,29 @@
+/* src/pages/InvoiceForm.css */
+.invoice-form-page {
+  padding: 20px;
+}
+
+.invoice-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.invoice-form .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .invoice-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

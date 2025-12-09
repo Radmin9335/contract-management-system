@@ -1,0 +1,271 @@
+/* src/components/layout/Sidebar/Sidebar.css */
+
+.sidebar-wrapper {
+  height: 100vh;
+  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* هدر Sidebar */
+.sidebar-header {
+  padding: 20px 16px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(52, 73, 94, 0.8);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+  color: #2c3e50;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: #ecf0f1; /* سفید مایل به خاکستری - کاملاً واضح */
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  opacity: 1; /* غیرفعال بودن محو را حذف کردیم */
+}
+
+/* حالت عادی - کاملاً واضح */
+.menu-link:not(.active):not(:hover) {
+  color: #ecf0f1;
+  background: transparent;
+  opacity: 1;
+}
+
+/* حالت هاور */
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: translateX(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* حالت انتخاب شده (فعال) */
+.menu-link.active {
+  background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+  border-left: 4px solid #1abc9c;
+}
+
+.menu-link.active:hover {
+  background: linear-gradient(90deg, #2980b9 0%, #3498db 100%);
+  transform: translateX(-4px);
+}
+
+/* حالت بسته */
+.menu-link.collapsed {
+  justify-content: center;
+  padding: 14px;
+}
+
+/* آیکون‌ها */
+.menu-icon {
+  font-size: 22px;
+  width: 26px;
+  text-align: center;
+  color: #bdc3c7; /* خاکستری روشن */
+}
+
+.menu-link:hover .menu-icon {
+  color: white;
+}
+
+.menu-link.active .menu-icon {
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* لیبل متن */
+.menu-label {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1; /* غیرفعال بودن محو را حذف کردیم */
+}
+
+.menu-link.collapsed .menu-label {
+  display: none;
+}
+
+/* Tooltip برای حالت بسته */
+.menu-tooltip {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(-12px);
+  background: #2c3e50;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid #2c3e50;
+}
+
+.menu-link.collapsed:hover .menu-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(-8px);
+}
+
+/* Scrollbar */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* انیمیشن‌ها */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.menu-item {
+  animation: fadeIn 0.3s ease forwards;
+  animation-delay: calc(var(--item-index, 0) * 0.05s);
+}
+
+/* حالت بسته */
+.menu-link.collapsed {
+  margin: 4px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    border-radius: 0;
+  }
+  
+  .sidebar-header {
+    height: 60px;
+    padding: 16px;
+  }
+  
+  .sidebar-logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .sidebar-logo-text {
+    font-size: 15px;
+  }
+  
+  .menu-link {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .menu-icon {
+    font-size: 20px;
+  }
+}
+
+/* رنگ‌های مورد استفاده:
+- سورمه‌ای اصلی: #2c3e50 تا #34495e
+- متن واضح: #ecf0f1 (سفید مایل به خاکستری)
+- آیکون: #bdc3c7 (خاکستری روشن)
+- هایلایت: #3498db تا #2980b9 (آبی سورمه‌ای)
+- هایلایت مرزی: #1abc9c (فیروزه‌ای)
+*/

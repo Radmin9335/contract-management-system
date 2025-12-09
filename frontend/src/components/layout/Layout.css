@@ -1,0 +1,99 @@
+/* src/components/layout/Layout.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  direction: rtl;
+  overflow-x: hidden; /* جلوگیری از اسکرول افقی */
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  position: relative;
+  overflow: hidden; /* مهم: اضافه شود */
+}
+
+/* ==================== SIDEBAR CONTAINER ==================== */
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100; /* افزایش z-index */
+  transition: all 0.3s ease;
+  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%); /* اضافه شود */
+}
+
+.sidebar-container.open {
+  width: 250px;
+}
+
+.sidebar-container.closed {
+  width: 70px;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  min-height: 100vh;
+  position: relative; /* اضافه شود */
+  z-index: 1; /* اضافه شود */
+}
+
+/* وقتی Sidebar باز است */
+.sidebar-container.open ~ .main-content {
+  margin-right: 250px;
+  width: calc(100% - 250px);
+}
+
+/* وقتی Sidebar بسته است */
+.sidebar-container.closed ~ .main-content {
+  margin-right: 70px;
+  width: calc(100% - 70px);
+}
+
+/* ==================== PAGE CONTENT ==================== */
+.page-content {
+  flex: 1;
+  padding: 24px;
+  background-color: #f8fafc;
+  overflow-y: auto;
+  min-height: calc(100vh - 70px); /* ارتفاع هدر را در نظر بگیرد */
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .sidebar-container.open {
+    width: 100%;
+    max-width: 280px;
+    z-index: 1200; /* در موبایل z-index بالاتر */
+  }
+  
+  .sidebar-container.closed {
+    transform: translateX(100%);
+  }
+  
+  .sidebar-container.open ~ .main-content {
+    margin-right: 0;
+    width: 100%;
+  }
+  
+  .page-content {
+    padding: 16px;
+  }
+}
+
+/* اضافه کردن استایل برای مطابقت با Sidebar */
+.main-content > header {
+  z-index: 1000; /* هدر زیر Sidebar */
+  position: relative; /* اضافه شود */
+}

@@ -1,0 +1,183 @@
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* جدول پایه */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  font-family: 'Vazir', sans-serif;
+}
+
+/* هدر جدول */
+.table th {
+  background: linear-gradient(135deg, #1A237E 0%, #283593 100%);
+  color: white;
+  font-weight: 600;
+  padding: 1rem;
+  text-align: right;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table th:first-child {
+  border-top-right-radius: 12px;
+}
+
+.table th:last-child {
+  border-top-left-radius: 12px;
+}
+
+/* سلول‌ها */
+.table td {
+  padding: 1rem;
+  border-bottom: 1px solid #F1F5F9;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+/* ردیف آخر */
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:last-child td:first-child {
+  border-bottom-right-radius: 12px;
+}
+
+.table tbody tr:last-child td:last-child {
+  border-bottom-left-radius: 12px;
+}
+
+/* حالت‌های مختلف */
+.table-striped tbody tr:nth-child(even) {
+  background-color: #F8F9FA;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #F1F5F9;
+  transform: translateX(-4px);
+  transition: all 0.3s ease;
+}
+
+.table-bordered {
+  border: 1px solid #E5E7EB;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #E5E7EB;
+}
+
+/* سایزها */
+.table-sm th,
+.table-sm td {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.table-lg th,
+.table-lg td {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/* ردیف قابل کلیک */
+.clickable-row {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clickable-row:hover {
+  background-color: #E6F7FF !important;
+  box-shadow: 0 2px 8px rgba(0, 136, 204, 0.1);
+}
+
+/* حالت خالی */
+.table-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #6B7280;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+/* لودینگ */
+.table-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #F3F4F6;
+  border-top-color: #0088CC;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+/* انیمیشن‌ها */
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table tbody tr {
+  animation: fadeInRow 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+/* اسکرول‌بار */
+.table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #F1F1F1;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #C1C1C1;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #A1A1A1;
+}

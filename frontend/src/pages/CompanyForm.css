@@ -1,0 +1,21 @@
+/* src/pages/CompanyForm.css */
+.company-form-page {
+  padding: 20px;
+}
+
+.company-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.company-form .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .company-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
